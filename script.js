@@ -16,6 +16,8 @@ const cursorLabel = cursorOrb?.querySelector('span');
 const diveNavLinks = [...document.querySelectorAll('.dive-nav a')];
 const projectCards = [...document.querySelectorAll('.project-card')];
 const radarPoints = [...document.querySelectorAll('.radar-point')];
+const marineActors = [...document.querySelectorAll('.marine-creature, .fish-school')];
+const skillCloud = document.querySelector('.skill-cloud');
 let themeAnimationTimer;
 let sunAnimation;
 let descentTimer;
@@ -51,10 +53,19 @@ diveLink.addEventListener('click', (event) => {
 });
 
 if (window.matchMedia('(pointer: fine)').matches && cursorOrb) {
+  let cursorFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
   window.addEventListener('pointermove', (event) => {
-    document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
-    document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
-    cursorOrb.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (cursorFrame) return;
+
+    cursorFrame = window.requestAnimationFrame(() => {
+      cursorFrame = 0;
+      cursorOrb.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+    });
   }, { passive: true });
 
   document.querySelectorAll('[data-cursor]').forEach((element) => {
@@ -67,12 +78,21 @@ if (window.matchMedia('(pointer: fine)').matches && cursorOrb) {
 }
 
 projectCards.forEach((card) => {
+  let cardFrame = 0;
+  let spotX = 50;
+  let spotY = 50;
+
   card.addEventListener('pointermove', (event) => {
     const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    card.style.setProperty('--spot-x', `${x * 100}%`);
-    card.style.setProperty('--spot-y', `${y * 100}%`);
+    spotX = ((event.clientX - bounds.left) / bounds.width) * 100;
+    spotY = ((event.clientY - bounds.top) / bounds.height) * 100;
+    if (cardFrame) return;
+
+    cardFrame = window.requestAnimationFrame(() => {
+      cardFrame = 0;
+      card.style.setProperty('--spot-x', `${spotX}%`);
+      card.style.setProperty('--spot-y', `${spotY}%`);
+    });
   });
 });
 
@@ -158,20 +178,37 @@ themeToggle.addEventListener('click', () => {
 
 syncThemeToggle();
 
-nameHeading.addEventListener('pointermove', (event) => {
-  nameLetters.forEach((letter) => {
-    const bounds = letter.getBoundingClientRect();
-    const centerX = bounds.left + bounds.width / 2;
-    const distance = event.clientX - centerX;
-    const influence = Math.max(0, 1 - Math.abs(distance) / 150);
+let nameFrame = 0;
+let namePointerX = 0;
+let nameLetterCenters = [];
 
-    letter.style.setProperty('--hover-y', `${influence * -20}px`);
-    letter.style.setProperty('--hover-rotate', `${distance / 150 * influence * -7}deg`);
-    letter.style.setProperty('--hover-scale', `${1 + influence * .09}`);
+nameHeading.addEventListener('pointerenter', () => {
+  nameLetterCenters = nameLetters.map((letter) => {
+    const bounds = letter.getBoundingClientRect();
+    return bounds.left + bounds.width / 2;
+  });
+});
+
+nameHeading.addEventListener('pointermove', (event) => {
+  namePointerX = event.clientX;
+  if (nameFrame) return;
+
+  nameFrame = window.requestAnimationFrame(() => {
+    nameFrame = 0;
+    nameLetters.forEach((letter, index) => {
+      const distance = namePointerX - nameLetterCenters[index];
+      const influence = Math.max(0, 1 - Math.abs(distance) / 150);
+
+      letter.style.setProperty('--hover-y', `${influence * -20}px`);
+      letter.style.setProperty('--hover-rotate', `${distance / 150 * influence * -7}deg`);
+      letter.style.setProperty('--hover-scale', `${1 + influence * .09}`);
+    });
   });
 });
 
 nameHeading.addEventListener('pointerleave', () => {
+  window.cancelAnimationFrame(nameFrame);
+  nameFrame = 0;
   nameLetters.forEach((letter) => {
     letter.style.removeProperty('--hover-y');
     letter.style.removeProperty('--hover-rotate');
@@ -179,15 +216,28 @@ nameHeading.addEventListener('pointerleave', () => {
   });
 });
 
+let heroFrame = 0;
+let heroPointerX = 0;
+let heroPointerY = 0;
+
 hero.addEventListener('pointermove', (event) => {
-  const bounds = hero.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  hero.style.setProperty('--hero-x', `${x * -12}px`);
-  hero.style.setProperty('--hero-y', `${y * -8}px`);
+  heroPointerX = event.clientX;
+  heroPointerY = event.clientY;
+  if (heroFrame) return;
+
+  heroFrame = window.requestAnimationFrame(() => {
+    heroFrame = 0;
+    const bounds = hero.getBoundingClientRect();
+    const x = (heroPointerX - bounds.left) / bounds.width - 0.5;
+    const y = (heroPointerY - bounds.top) / bounds.height - 0.5;
+    hero.style.setProperty('--hero-x', `${x * -12}px`);
+    hero.style.setProperty('--hero-y', `${y * -8}px`);
+  });
 });
 
 hero.addEventListener('pointerleave', () => {
+  window.cancelAnimationFrame(heroFrame);
+  heroFrame = 0;
   hero.style.setProperty('--hero-x', '0px');
   hero.style.setProperty('--hero-y', '0px');
 });
@@ -227,6 +277,19 @@ document.querySelectorAll('.reveal').forEach((element, index) => {
   revealObserver.observe(element);
 });
 
+const motionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-motion-active', entry.isIntersecting);
+    });
+  },
+  { rootMargin: '35% 0px 35%', threshold: 0 },
+);
+
+marineActors.forEach((actor) => motionObserver.observe(actor));
+if (skillCloud) motionObserver.observe(skillCloud);
+motionObserver.observe(hero);
+
 function updateDepth() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
@@ -251,7 +314,17 @@ function updateDepth() {
   });
 }
 
-window.addEventListener('scroll', updateDepth, { passive: true });
-window.addEventListener('resize', updateDepth);
+let depthFrame = 0;
+
+function requestDepthUpdate() {
+  if (depthFrame) return;
+  depthFrame = window.requestAnimationFrame(() => {
+    depthFrame = 0;
+    updateDepth();
+  });
+}
+
+window.addEventListener('scroll', requestDepthUpdate, { passive: true });
+window.addEventListener('resize', requestDepthUpdate);
 document.querySelector('#year').textContent = new Date().getFullYear();
 updateDepth();

@@ -432,11 +432,11 @@ html[data-theme="light"] .sun { transform: translateX(0); }
 .marine-life { position: absolute; z-index: 3; top: 100vh; right: 0; left: 0; height: calc(100% - 100vh); overflow: hidden; pointer-events: none; }
 .marine-creature { position: absolute; left: -48rem; display: block; width: var(--w); height: auto; aspect-ratio: 1; opacity: var(--opacity, .26); filter: blur(calc(var(--blur, 1.4px) + .35px)) brightness(.96); animation: ecosystem-swim var(--speed, 58s) linear infinite var(--delay, 0s); will-change: transform; }
 .marine-creature b { --face: 1; display: block; width: 100%; height: 100%; background-position: center; background-repeat: no-repeat; background-size: contain; filter: saturate(.72) brightness(.8) contrast(.86) drop-shadow(0 1.5rem 2.8rem rgba(2,14,28,.34)); transform-origin: center; will-change: transform; }
-.turtle b { background-image: url("assets/marine-turtle-v4.png"); }
-.shark b { background-image: url("assets/marine-shark-v4.png"); }
-.whale b { background-image: url("assets/marine-whale-v4.png"); }
-.jelly b { background-image: url("assets/marine-jelly-v4.png"); }
-.squid b { --face: -1; background-image: url("assets/marine-squid-v4.png"); }
+.turtle b { background-image: url("assets/marine-turtle-v4-opt.png"); }
+.shark b { background-image: url("assets/marine-shark-v4-opt.png"); }
+.whale b { background-image: url("assets/marine-whale-v4-opt.png"); }
+.jelly b { background-image: url("assets/marine-jelly-v4-opt.png"); }
+.squid b { --face: -1; background-image: url("assets/marine-squid-v4-opt.png"); }
 .marine-creature.swim-left { right: -48rem; left: auto; animation-name: ecosystem-swim-left; }
 .marine-creature.swim-left b { --face: -1; }
 .marine-creature.swim-left.squid b { --face: 1; }
@@ -457,7 +457,7 @@ html[data-theme="light"] .sun { transform: translateX(0); }
 .fish-school i:nth-child(1) { top: 4%; left: 2%; }
 .fish-school i:nth-child(2) { top: 43%; left: 36%; scale: .76; }
 .fish-school i:nth-child(3) { top: 10%; left: 68%; scale: .6; }
-.fish-school b { --face: 1; display: block; width: 100%; height: 100%; background: url("assets/marine-fish-v4.png") center / contain no-repeat; filter: saturate(.75) brightness(.82) contrast(.86); animation: fish-tail 1.35s ease-in-out infinite; }
+.fish-school b { --face: 1; display: block; width: 100%; height: 100%; background: url("assets/marine-fish-v4-opt.png") center / contain no-repeat; filter: saturate(.75) brightness(.82) contrast(.86); animation: fish-tail 1.35s ease-in-out infinite; }
 .fish-school i:nth-child(2) b { animation-delay: -.55s; }
 .fish-school i:nth-child(3) b { animation-delay: -1.05s; }
 .fish-school.swim-left b { --face: -1; }
@@ -1442,4 +1442,136 @@ main::before {
 
 @media (max-width: 800px) {
   .dive-nav { display: none; }
+}
+
+/* Performance pass: keep the scene alive without rendering every effect off-screen. */
+.depth-section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: 112vh;
+}
+
+.ocean-layer {
+  animation: none;
+  contain: paint;
+  transform: translateZ(0);
+}
+
+.marine-life { contain: layout paint style; }
+
+.marine-creature,
+.fish-school {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+.marine-creature b,
+.fish-school b {
+  animation-play-state: paused;
+  filter: none;
+  will-change: auto;
+}
+
+.marine-creature {
+  filter: blur(var(--blur, 1.4px)) brightness(.78) saturate(.72);
+}
+
+.fish-school {
+  filter: blur(var(--blur, 1px)) brightness(.8) saturate(.76);
+}
+
+html[data-theme="light"] .marine-creature {
+  filter: blur(var(--blur, 1.4px)) brightness(.74) saturate(.68);
+}
+
+html[data-theme="light"] .marine-creature b { filter: none; }
+
+.marine-creature.is-motion-active,
+.fish-school.is-motion-active {
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.marine-creature.is-motion-active b,
+.fish-school.is-motion-active b {
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.hero .cloud,
+.hero .ship,
+.hero .ship__mast::after,
+.hero .surface-waves,
+.hero .surface-waves path:last-child,
+.hero .name-line i,
+.skill-cloud::before,
+.skill-cloud::after,
+.radar-crosshair,
+.radar-sweep,
+.radar-point__ping,
+.radar-point__ping::after {
+  animation-play-state: paused;
+}
+
+.hero.is-motion-active .cloud,
+.hero.is-motion-active .ship,
+.hero.is-motion-active .ship__mast::after,
+.hero.is-motion-active .surface-waves,
+.hero.is-motion-active .surface-waves path:last-child,
+.hero.is-motion-active .name-line i,
+.skill-cloud.is-motion-active::before,
+.skill-cloud.is-motion-active::after,
+.skill-cloud.is-motion-active .radar-crosshair,
+.skill-cloud.is-motion-active .radar-sweep,
+.skill-cloud.is-motion-active .radar-point__ping,
+.skill-cloud.is-motion-active .radar-point__ping::after {
+  animation-play-state: running;
+}
+
+html.performance-lite body::after,
+html.performance-lite .site-glow {
+  display: none;
+}
+
+html.performance-lite .name-line i { animation: none; }
+
+html.performance-lite .marine-creature,
+html.performance-lite .fish-school {
+  filter: none;
+}
+
+html.performance-lite .marine-creature b,
+html.performance-lite .fish-school b {
+  animation: none;
+  filter: brightness(.76) saturate(.7);
+}
+
+html.performance-lite .turtle--two,
+html.performance-lite .whale--rare,
+html.performance-lite .shark--two,
+html.performance-lite .jelly--mid-two,
+html.performance-lite .squid--two,
+html.performance-lite .jelly--deep-two,
+html.performance-lite .whale--deep,
+html.performance-lite .fish-school--four,
+html.performance-lite .fish-school--eight {
+  display: none;
+}
+
+html.performance-lite .about__copy,
+html.performance-lite .radar-card,
+html.performance-lite .project-card__visual > span,
+html.performance-lite .skill-cloud,
+html.performance-lite .skill-group span {
+  backdrop-filter: none;
+}
+
+html.performance-lite .skill-cloud::before,
+html.performance-lite .skill-cloud::after {
+  animation: none;
+}
+
+@media (max-width: 800px) {
+  .depth-section:not(.hero) { contain-intrinsic-size: 95vh; }
+  .marine-creature,
+  .fish-school { filter: none; }
 }

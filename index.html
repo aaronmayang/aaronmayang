@@ -15,6 +15,16 @@
           document.documentElement.dataset.theme = savedTheme;
         }
       } catch (error) {}
+
+      try {
+        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const useLiteMotion = Boolean(
+          connection?.saveData
+          || (navigator.deviceMemory && navigator.deviceMemory <= 4)
+          || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+        );
+        document.documentElement.classList.toggle('performance-lite', useLiteMotion);
+      } catch (error) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
