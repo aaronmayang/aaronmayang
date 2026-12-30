@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aaron Mayang is a software engineer and data science student building useful, human-centered products."
+    />
+    <title>Aaron Mayang — Software Engineer</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('aaron-portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-glow" aria-hidden="true"></div>
+    <div class="cursor-orb" aria-hidden="true"><span>VIEW</span></div>
+
+    <nav class="dive-nav" aria-label="Depth navigation">
+      <div class="dive-nav__readout" aria-hidden="true">
+        <span>DEPTH</span>
+        <strong id="depth-value">0000m</strong>
+      </div>
+      <div class="dive-nav__links">
+        <a class="is-active" href="#surface" data-label="Surface"><i></i></a>
+        <a href="#about" data-label="About"><i></i></a>
+        <a href="#work" data-label="Work"><i></i></a>
+        <a href="#projects" data-label="Projects"><i></i></a>
+        <a href="#skills" data-label="Toolkit"><i></i></a>
+        <a href="#contact" data-label="Contact"><i></i></a>
+      </div>
+      <span class="dive-nav__track" aria-hidden="true"><i id="depth-line"></i></span>
+    </nav>
+
+    <header class="site-header">
+      <a class="wordmark" href="#surface" aria-label="Aaron Mayang, back to top">
+        <span>AM</span><i></i>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light mode">
+          <span class="theme-toggle__track" aria-hidden="true"><i></i></span>
+          <span class="theme-toggle__label">DUSK</span>
+        </button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-button__label">MENU</span>
+          <span class="menu-button__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about"><span>01</span> About</a>
+        <a href="#work"><span>02</span> Work</a>
+        <a href="#projects"><span>03</span> Projects</a>
+        <a href="#contact"><span>04</span> Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="bubble-field" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="marine-life" aria-hidden="true">
+        <i class="marine-creature turtle turtle--one"><b></b></i>
+        <i class="marine-creature turtle turtle--two swim-left"><b></b></i>
+        <div class="fish-school fish-school--one"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--two swim-left"><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--three"><i><b></b></i></div>
+        <div class="fish-school fish-school--four swim-left"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--five"><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--six swim-left"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--seven"><i><b></b></i><i><b></b></i></div>
+        <div class="fish-school fish-school--eight swim-left"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <i class="marine-creature whale whale--rare"><b></b></i>
+
+        <i class="marine-creature shark shark--one"><b></b></i>
+        <i class="marine-creature shark shark--two swim-left"><b></b></i>
+        <i class="marine-creature shark shark--three"><b></b></i>
+        <i class="marine-creature whale whale--mid swim-left"><b></b></i>
+        <i class="marine-creature jelly jelly--mid-one"><b></b></i>
+        <i class="marine-creature jelly jelly--mid-two"><b></b></i>
+        <i class="marine-creature jelly jelly--mid-three"><b></b></i>
+
+        <i class="marine-creature squid squid--one"><b></b></i>
+        <i class="marine-creature squid squid--two swim-left"><b></b></i>
+        <i class="marine-creature squid squid--three"><b></b></i>
+        <i class="marine-creature jelly jelly--deep-one"><b></b></i>
+        <i class="marine-creature jelly jelly--deep-two"><b></b></i>
+        <i class="marine-creature jelly jelly--deep-three"><b></b></i>
+        <i class="marine-creature whale whale--deep"><b></b></i>
+      </div>
+      <section class="hero depth-section" id="surface" data-depth="0">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="cloud cloud--one" aria-hidden="true"></div>
+        <div class="cloud cloud--two" aria-hidden="true"></div>
+        <div class="cloud cloud--three" aria-hidden="true"></div>
+        <div class="ship" aria-hidden="true">
+          <i class="ship__mast"></i>
+          <i class="ship__cabin"></i>
+          <i class="ship__hull"></i>
+          <i class="ship__wake"></i>
+        </div>
+        <div class="ocean-layer" aria-hidden="true">
+          <svg class="surface-waves" viewBox="0 0 1600 72" preserveAspectRatio="none">
+            <path d="M-120 30 C-20 4 70 56 170 30 S360 4 460 30 S650 56 750 30 S940 4 1040 30 S1230 56 1330 30 S1520 4 1620 30 S1810 56 1910 30" />
+            <path d="M-160 48 C-60 24 40 70 140 48 S340 24 440 48 S640 70 740 48 S940 24 1040 48 S1240 70 1340 48 S1540 24 1640 48 S1840 70 1940 48" />
+          </svg>
+        </div>
+        <div class="hero__content">
+          <h1 class="reveal" aria-label="Aaron Mayang">
+            <span class="name-line" aria-hidden="true"><i>A</i><i>A</i><i>R</i><i>O</i><i>N</i></span>
+            <span class="name-line outline" aria-hidden="true"><i>M</i><i>A</i><i>Y</i><i>A</i><i>N</i><i>G</i></span>
+          </h1>
+          <p class="hero__intro reveal">
+            Software engineer and data science student building thoughtful products,
+            from the interface down.
+          </p>
+          <a class="dive-link reveal" href="#about" data-cursor="DIVE">
+            <span>BEGIN DESCENT</span>
+            <i aria-hidden="true">↓</i>
+          </a>
+        </div>
+        <div class="horizon" aria-hidden="true"></div>
+        <p class="zone-label zone-label--surface">— SURFACE / 000m</p>
+      </section>
+
+      <section class="about depth-section" id="about" data-depth="120">
+        <div class="section-grid">
+          <div>
+            <p class="zone-label">— TWILIGHT / 120m</p>
+            <h2 class="reveal">Curious by nature.<br />Precise by practice.</h2>
+          </div>
+          <div class="about__copy reveal">
+            <p>
+              I’m a software engineer based in the Bay Area, currently studying Data
+              Science at California State University, East Bay.
+            </p>
+            <p>
+              I like taking ambitious ideas and making them feel clear, dependable,
+              and easy to use—whether that means shaping a front end, configuring a
+              server, or finding the signal in a dataset.
+            </p>
+            <div class="status-chip"><i></i> Open to building something meaningful</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="experience depth-section" id="work" data-depth="340">
+        <div class="section-heading reveal">
+          <p class="zone-label">— MIDNIGHT / 340m</p>
+          <h2>Where I’ve been diving in.</h2>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-item reveal">
+            <div class="experience-item__number">01</div>
+            <div>
+              <p class="experience-item__date">NOV 2026 — PRESENT</p>
+              <h3>Software Engineer</h3>
+              <p class="experience-item__company">PortaFide International</p>
+            </div>
+            <p class="experience-item__summary">
+              Continuing work on a secure communication platform after shipping and
+              maintaining major front-end features as an intern.
+            </p>
+            <span class="experience-item__arrow" aria-hidden="true">↘</span>
+          </article>
+
+          <article class="experience-item reveal">
+            <div class="experience-item__number">02</div>
+            <div>
+              <p class="experience-item__date">MAY 2025 — PRESENT</p>
+              <h3>Co-Founder</h3>
+              <p class="experience-item__company">Speechly</p>
+            </div>
+            <p class="experience-item__summary">
+              Built an AI interview practice platform that has processed 1,400+
+              recordings, with multilingual support across 14 languages.
+            </p>
+            <span class="experience-item__arrow" aria-hidden="true">↘</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects depth-section" id="projects" data-depth="680">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="zone-label">— ABYSS / 680m</p>
+            <h2>Things I’ve brought to the surface.</h2>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card project-card--featured reveal" data-cursor="EXPLORE">
+            <span class="project-card__index" aria-hidden="true">01</span>
+            <div class="project-card__visual visual-dungeon" aria-hidden="true">
+              <div class="pixel-moon"></div>
+              <div class="pixel-castle">♜</div>
+              <span>ENTER DUNGEON_</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">ROBLOX / LUA / SYSTEMS</p>
+              <h3>Sharks Up</h3>
+              <p>
+                A 3D dungeon crawler with procedural generation, boss battles,
+                restaurant management, and 100+ collectible ingredients.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-cursor="EXPLORE">
+            <span class="project-card__index" aria-hidden="true">02</span>
+            <div class="project-card__visual visual-cadence" aria-hidden="true">
+              <div class="bars"></div>
+              <span>GENRE SIGNAL: 80%</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">PYTHON / MACHINE LEARNING</p>
+              <h3>Cadence</h3>
+              <p>
+                A lyric-based classifier trained on 1,000+ songs across eight genres,
+                using word-frequency features to predict musical style.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-cursor="EXPLORE">
+            <span class="project-card__index" aria-hidden="true">03</span>
+            <div class="project-card__visual visual-cardiac" aria-hidden="true">
+              <svg viewBox="0 0 300 120" role="presentation">
+                <path d="M0 66h42l13-34 22 74 22-52 15 12h38l12-26 20 53 17-27h99" />
+              </svg>
+              <span>95% CONFIDENCE</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__meta">R / STATISTICAL ANALYSIS</p>
+              <h3>Cardiac Insights</h3>
+              <p>
+                An antihypertensive efficacy study using Welch’s t-tests and confidence
+                intervals to evaluate treatment effects across three groups.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills depth-section" id="skills" data-depth="920">
+        <div class="section-grid">
+          <div>
+            <p class="zone-label">— TRENCH / 920m</p>
+            <h2 class="reveal">Built for the whole expedition.</h2>
+          </div>
+          <div class="skill-cloud reveal" aria-label="Technical skills radar">
+            <div class="radar-crosshair" aria-hidden="true"></div>
+            <div class="radar-sweep" aria-hidden="true"></div>
+            <div class="radar-origin" aria-hidden="true"><i></i></div>
+            <p class="radar-instruction">CLICK A SIGNAL TO IDENTIFY CONTACT</p>
+
+            <button class="radar-point radar-point--languages" type="button" aria-expanded="false" aria-label="Languages: Python, C++, R, and Lua">
+              <span class="radar-point__ping" aria-hidden="true"><i></i></span>
+              <span class="radar-card">
+                <small>CONTACT 01 / LANGUAGES</small>
+                <strong>Core systems</strong>
+                <span>Python · C++ · R · Lua</span>
+              </span>
+            </button>
+
+            <button class="radar-point radar-point--web" type="button" aria-expanded="false" aria-label="Web: JavaScript, HTML and CSS, and Flask">
+              <span class="radar-point__ping" aria-hidden="true"><i></i></span>
+              <span class="radar-card">
+                <small>CONTACT 02 / WEB</small>
+                <strong>Interface layer</strong>
+                <span>JavaScript · HTML + CSS · Flask</span>
+              </span>
+            </button>
+
+            <button class="radar-point radar-point--workflow" type="button" aria-expanded="false" aria-label="Workflow: Git and Linux">
+              <span class="radar-point__ping" aria-hidden="true"><i></i></span>
+              <span class="radar-card">
+                <small>CONTACT 03 / WORKFLOW</small>
+                <strong>Expedition tools</strong>
+                <span>Git · Linux</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact depth-section" id="contact" data-depth="1200">
+        <div class="contact__inner reveal">
+          <p class="zone-label">— SEAFLOOR / 1,200m</p>
+          <h2>Let’s explore what’s possible.<br /><span>Then dive deeper.</span></h2>
+          <div class="contact-links">
+            <a class="email-link" href="mailto:amayang@horizon.csueastbay.edu" data-cursor="WRITE">
+              amayang@horizon.csueastbay.edu <span>↗</span>
+            </a>
+            <a class="phone-link" href="tel:+12098792975" data-cursor="CALL">
+              209-879-2975 <span>↗</span>
+            </a>
+          </div>
+        </div>
+        <a class="surface-return" href="#surface">
+          <span>RETURN TO THE SURFACE</span>
+          <i aria-hidden="true">↑</i>
+        </a>
+        <footer>
+          <p>© <span id="year">2026</span> AARON MAYANG</p>
+          <div>
+            <a href="https://www.linkedin.com/in/aaronmayang" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/aaronmayang" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="assets/Aaron-Mayang-Resume.pdf" target="_blank">Résumé ↗</a>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
